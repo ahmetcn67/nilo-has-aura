@@ -1,5 +1,44 @@
 {
   "timezone": "America/New_York",
-  "slots": ["12:00", "19:00"],
-  "episodes": []
+  "slots": [
+    "12:00",
+    "19:00"
+  ],
+  "episodes": [
+    {
+      "no": 1,
+      "slug": "001-nilos-tea",
+      "title": "In This Town, You Never Spill Nilo's Tea ☕😴",
+      "seconds": 52.75,
+      "slot": "2026-12-30T23:55:15.435Z",
+      "slot_new_york": "2026-12-30 18:55 New York",
+      "video_url": "https://github.com/ahmetcn67/nilo-has-aura/releases/download/ep-001-nilos-tea/final.mp4",
+      "cover_url": "https://github.com/ahmetcn67/nilo-has-aura/releases/download/ep-001-nilos-tea/cover.jpg",
+      "youtube": {
+        "title": "In This Town, You Never Spill Nilo's Tea ☕😴",
+        "description": "In this town, you never spill Nilo's tea. Last time, we lost the lighthouse.\n\nNilo Has Aura is a 3D animated story series about the calmest hero in a very strange harbor town: one rule, one loud visitor, one tiny move.\n\nWould you pour his next cup?\n\n📸 Instagram: https://www.instagram.com/nilohasaura\n\n#shorts #animation #aura",
+        "tags": [
+          "nilo has aura",
+          "in this town you never",
+          "3d animated story",
+          "animated story shorts",
+          "funny animated stories",
+          "aura animation",
+          "aura story",
+          "calm character",
+          "when calm characters snap",
+          "kraken animation",
+          "sea monster animation",
+          "blocky animation story",
+          "animated short"
+        ],
+        "category_id": "23",
+        "id": null
+      },
+      "instagram": {
+        "caption": "In this town, you never spill Nilo's tea. Last time, we lost the lighthouse. ☕😴\n\nWould you pour his next cup?\n\nNilo Has Aura: 3D animated stories about the calmest hero in a very strange town.\n\n#animation #3danimation #animatedstory #aura #kraken",
+        "id": null
+      }
+    }
+  ]
 }
