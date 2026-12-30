@@ -1,0 +1,35 @@
+# A push to incoming/<NNN-name> with final.mp4 and cover.jpg becomes the release ep-<NNN-name>.
+# The branch is removed afterwards, so the films never stay in the history of this repository.
+name: intake
+on:
+  push:
+    branches: ['incoming/**']
+permissions: { contents: write }
+concurrency: { group: 'intake-${{ github.ref }}', cancel-in-progress: false }
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: { GH_TOKEN: '${{ github.token }}', REF: '${{ github.ref_name }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the release
+        run: |
+          ep="${REF#incoming/}"
+          [[ "$ep" =~ ^[0-9]{3}-[a-z0-9-]+$ ]] || { echo "bad name: $ep"; exit 1; }
+          for f in final.mp4 cover.jpg SHA256SUMS; do [ -s "$f" ] || { echo "missing $f"; exit 1; }; done
+          sha256sum -c SHA256SUMS
+          gh release view "ep-$ep" > /dev/null 2>&1 || gh release create "ep-$ep" --target main --title "$ep" --notes "Finished film of $ep"
+          gh release upload "ep-$ep" final.mp4 cover.jpg --clobber
+      - name: Check the public address
+        run: |
+          ep="${REF#incoming/}"
+          for f in final.mp4 cover.jpg; do
+            for i in 1 2 3 4 5 6; do
+              n=$(curl -sL --max-time 300 "https://github.com/$GITHUB_REPOSITORY/releases/download/ep-$ep/$f" | sha256sum | cut -d' ' -f1)
+              [ "$n" = "$(sha256sum "$f" | cut -d' ' -f1)" ] && { echo "$f ok"; break; }
+              [ "$i" = 6 ] && { echo "$f is not reachable yet"; exit 1; }; sleep 10
+            done
+          done
+      - name: Remove the incoming branch
+        run: git push origin --delete "$REF"
